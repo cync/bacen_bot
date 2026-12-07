@@ -29,11 +29,13 @@ A Telegram bot that monitors BACEN (Brazilian Central Bank) RSS feeds and sends 
    In your Railway project settings, add these environment variables:
 
    ```
-   DATABASE_URL=postgresql://postgres:HwzhykJvxaWDwOljZDFDMzVPpIsNcbCM@postgres.railway.internal:5432/railway
+   DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DBNAME
    TELEGRAM_TOKEN=your_telegram_bot_token_here
    RSS_FEEDS=https://www.bcb.gov.br/api/feed/v1/noticias,https://www.bcb.gov.br/api/feed/v1/normativos
    MAX_ITEMS_PER_FEED=50
    ```
+
+   Set `DATABASE_URL` as an environment variable. Never commit the real connection string or password.
 
 3. **Deploy Services:**
    Railway will automatically create two services:
@@ -82,9 +84,9 @@ A Telegram bot that monitors BACEN (Brazilian Central Bank) RSS feeds and sends 
    pip install -r requirements.txt
    ```
 
-2. **Create `.env` file:**
+2. **Create a local `.env` file** (this file is gitignored — never commit it):
    ```env
-   DATABASE_URL=postgresql://postgres:HwzhykJvxaWDwOljZDFDMzVPpIsNcbCM@postgres.railway.internal:5432/railway
+   DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DBNAME
    TELEGRAM_TOKEN=your_telegram_bot_token_here
    RSS_FEEDS=https://www.bcb.gov.br/api/feed/v1/noticias,https://www.bcb.gov.br/api/feed/v1/normativos
    MAX_ITEMS_PER_FEED=50
